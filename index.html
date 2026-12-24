@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Náš dům</title><meta name="claude:search" content="Interaktivní 3D prohlídka návrhu rodinného domu. Prochází se místnost po místnosti ve fotorealistických panoramatech, s půdorysem, seznamem místností a galerií vizualizací. Světlý dub, omítka a travertin."><link rel="stylesheet" href="style.css"><script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script></head>
+<body>
+<main id="scena" aria-label="Prohlídka domu"><canvas id="platno"></canvas><div id="body"></div></main>
+<section id="model" hidden aria-label="Otočný model"><canvas id="otoc"></canvas><div id="cisla"></div>
+  <div class="prepinac" id="patra" role="group" aria-label="Zobrazená část"><button data-s="dum">Celý dům</button><button data-s="patro">Patro</button><button data-s="prizemi">Přízemí</button></div></section>
+<section id="obrazy" hidden aria-label="Vizualizace"><div class="mriz" id="mriz"></div></section>
+<section id="navrh" hidden aria-label="O návrhu"><article id="text"></article></section>
+<header><button id="kde" aria-expanded="false"><span id="cislo"></span><strong id="nazev">Náš dům</strong><small id="vymera"></small></button></header>
+<aside id="plan" aria-label="Půdorys a místnosti"><div class="hlava"><div class="prepinac" id="podlazi" role="group" aria-label="Podlaží"><button data-p="1">Přízemí</button><button data-p="2">Patro</button></div><button id="zavri" aria-label="Zavřít půdorys">Zavřít</button></div><svg id="mapa" role="img" aria-label="Půdorys"></svg><button id="rozbal" aria-expanded="false">Seznam místností</button><ul id="seznam"></ul></aside>
+<nav aria-label="Hlavní"><button data-v="scena">Prohlídka</button><button data-v="model" hidden>Model</button><button data-v="obrazy">Vizualizace</button><button data-v="navrh">O návrhu</button></nav>
+<button id="provest" aria-pressed="false">Provést domem</button>
+<div id="uvod"><div><h1>Náš dům</h1><p>Moje varianta podle výkresů z 21. prosince 2026. Projdi si ho místnost po místnosti.</p><button id="vstup" disabled>Načítám dům</button></div></div>
+<dialog id="lupa"><img id="velky" alt=""><div class="lista"><button id="pred" aria-label="Předchozí">Předchozí</button><span id="popis"></span><button id="dal" aria-label="Další">Další</button><button id="jit">Vstoupit</button><button id="konec">Zavřít</button></div></dialog>
+<div id="hlas" role="status"></div>
+<script type="module" src="app.js"></script></body></html>
