@@ -5,7 +5,7 @@ const plan=await(await fetch('data/plan.json')).json(),POS=plan.pano,ma=n=>POS[n
 // ---- scena: panorama promitnute na geometrii domu
 const r=new T.WebGLRenderer({canvas:$('#platno'),antialias:true,powerPreference:'high-performance'});r.setPixelRatio(Math.min(devicePixelRatio,2));
 const sc=new T.Scene(),cam=new T.PerspectiveCamera(70,1,.04,500);cam.up.set(0,0,1);
-const HD=!mob&&r.capabilities.maxTextureSize>=6144,PRAZ=new T.DataTexture(new Uint8Array([42,33,28,255]),1,1);PRAZ.needsUpdate=true;
+const HD=false,PRAZ=new T.DataTexture(new Uint8Array([42,33,28,255]),1,1);PRAZ.needsUpdate=true;
 const U={A:{value:PRAZ},B:{value:PRAZ},pA:{value:new T.Vector3},pB:{value:new T.Vector3},m:{value:0},oB:{value:0}};
 const mat=new T.ShaderMaterial({uniforms:U,side:T.DoubleSide,vertexShader:`varying vec3 w;void main(){w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`,
 fragmentShader:`precision highp float;varying vec3 w;uniform sampler2D A,B;uniform vec3 pA,pB;uniform float m,oB;
